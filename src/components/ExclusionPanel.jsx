@@ -71,9 +71,9 @@ export default function ExclusionPanel({ stepData, onProceedToNext, isAlreadyInc
         <div style={{ display:'flex', flexDirection:'column', gap:10, marginTop:8 }}>
           {!confirmed ? (
             <motion.button onClick={() => setClicked(true)}
-              animate={{ boxShadow:['0 0 0 0 rgba(67,56,202,0)','0 0 0 8px rgba(67,56,202,0.18)','0 0 0 0 rgba(67,56,202,0)'] }}
-              transition={{ duration:2, repeat:Infinity }}
+              initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
               whileHover={{ background:'#3730A3' }} whileTap={{ scale:0.97 }}
+              className="pulse-btn"
               style={{ width:'100%', padding:'14px', background:'#4338CA', color:'white', border:'none', borderRadius:8, fontFamily:F.display, fontWeight:600, fontSize:'0.95rem', cursor:'pointer' }}>
               Include all users in usability testing
             </motion.button>
@@ -82,10 +82,10 @@ export default function ExclusionPanel({ stepData, onProceedToNext, isAlreadyInc
               <div style={{ padding:'14px', background:'#F0FDF4', border:'1px solid #86EFAC', borderRadius:8, textAlign:'center' }}>
                 <span style={{ fontFamily:F.display, fontWeight:700, fontSize:'0.9rem', color:'#059669', letterSpacing:'0.04em', textTransform:'uppercase' }}>✓ Users added to the usability panel</span>
               </div>
-              <motion.button onClick={onProceedToNext} initial={{ opacity:0, y:8 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.3 }}
-                animate={{ boxShadow:['0 0 0 0 rgba(67,56,202,0)','0 0 0 8px rgba(67,56,202,0.18)','0 0 0 0 rgba(67,56,202,0)'] }}
-                transition={{ duration:2, repeat:Infinity, delay:0.4 }}
+              <motion.button onClick={onProceedToNext}
+                initial={{ opacity:0, y:8 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.3 }}
                 whileHover={{ background:'#3730A3' }} whileTap={{ scale:0.97 }}
+                className="pulse-btn"
                 style={{ width:'100%', padding:'14px', background:'#4338CA', color:'white', border:'none', borderRadius:8, fontFamily:F.display, fontWeight:600, fontSize:'0.95rem', cursor:'pointer' }}>
                 Proceed to next step →
               </motion.button>

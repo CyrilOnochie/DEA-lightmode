@@ -61,9 +61,9 @@ export default function StepBlock({ stepData, isActive, isCompleted, status, fro
                 </div>
               </div>
               <motion.button onClick={onProceed}
-                animate={{ boxShadow:['0 0 0 0 rgba(67,56,202,0)','0 0 0 10px rgba(67,56,202,0.2)','0 0 0 0 rgba(67,56,202,0)'] }}
-                transition={{ duration:2, repeat:Infinity, delay:0.5 }}
+                initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8 }}
                 whileHover={{ background:'#3730A3' }} whileTap={{ scale:0.97 }}
+                className="pulse-btn"
                 style={{ padding:'13px 44px', background:'#4338CA', color:'white', border:'none', borderRadius:8, fontFamily:F.display, fontWeight:600, fontSize:'1rem', cursor:'pointer' }}>
                 Proceed to next step →
               </motion.button>

@@ -29,9 +29,8 @@ export default function PlatformSelect({ onSelect, onBack }) {
             <motion.div key={p.key}
               initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.1 }}
               onClick={() => onSelect(p.key)}
-              onHoverStart={() => setHov(p.key)} onHoverEnd={() => setHov(null)}
-              animate={{ boxShadow: hov === p.key ? `0 0 0 2px ${p.accent}, 0 12px 32px rgba(0,0,0,0.1)` : '0 1px 4px rgba(0,0,0,0.06), 0 0 0 1px #E2E8F0' }}
-              style={{ flex: '1 1 280px', maxWidth: 380, background: 'white', borderRadius: 16, overflow: 'hidden', cursor: 'pointer', textAlign: 'left' }}>
+              whileHover={{ boxShadow: `0 0 0 2px ${p.accent}, 0 12px 32px rgba(0,0,0,0.1)` }}
+              style={{ flex: '1 1 280px', maxWidth: 380, background: 'white', borderRadius: 16, overflow: 'hidden', cursor: 'pointer', textAlign: 'left', boxShadow: '0 1px 4px rgba(0,0,0,0.06), 0 0 0 1px #E2E8F0' }}>
               <div style={{ background: p.headerBg, padding: '24px 24px 20px', display: 'flex', flexDirection: 'column', gap: 10 }}>
                 {p.key === 'govuk' ? <CrownSVG /> : <NhsSVG />}
                 <p style={{ fontFamily: F.display, fontWeight: 700, fontSize: '1.7rem', color: 'white', margin: 0 }}>{p.name}</p>
@@ -42,7 +41,7 @@ export default function PlatformSelect({ onSelect, onBack }) {
                   <span style={{ fontFamily: F.body, fontWeight: 600, fontSize: '0.78rem', color: p.accent }}>{p.task}</span>
                 </div>
                 <p style={{ fontFamily: F.body, fontSize: '0.9rem', color: '#6B7280', lineHeight: 1.6, marginBottom: 14 }}>{p.description}</p>
-                <motion.p animate={{ color: hov === p.key ? p.accent : '#9CA3AF' }} style={{ fontFamily: F.display, fontWeight: 600, fontSize: '0.88rem', letterSpacing: '0.04em', textTransform: 'uppercase' }}>Enter →</motion.p>
+                <p style={{ fontFamily: F.display, fontWeight: 600, fontSize: '0.88rem', letterSpacing: '0.04em', textTransform: 'uppercase', color: '#9CA3AF' }}>Enter →</p>
               </div>
             </motion.div>
           ))}

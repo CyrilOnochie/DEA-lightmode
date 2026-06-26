@@ -35,10 +35,9 @@ export default function Landing({ onGetStarted }) {
         </motion.p>
 
         <motion.button onClick={onGetStarted}
-          initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }}
-          animate={{ boxShadow: ['0 0 0 0 rgba(67,56,202,0)', '0 0 0 10px rgba(67,56,202,0.18)', '0 0 0 0 rgba(67,56,202,0)'] }}
-          transition={{ boxShadow: { delay: 1, duration: 2, repeat: Infinity }, opacity: { delay: 0.7 }, y: { delay: 0.7 } }}
-          whileHover={{ background: '#3730A3' }} whileTap={{ scale: 0.97 }}
+          initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7, duration: 0.4 }}
+          whileHover={{ background: '#3730A3', scale: 1.02 }} whileTap={{ scale: 0.97 }}
+          className="pulse-btn"
           style={{ padding: '14px 44px', background: '#4338CA', color: 'white', border: 'none', borderRadius: 8, fontFamily: F.display, fontWeight: 600, fontSize: '1rem', letterSpacing: '0.02em', cursor: 'pointer' }}>
           Get Started →
         </motion.button>

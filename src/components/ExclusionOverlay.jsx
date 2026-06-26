@@ -46,16 +46,17 @@ export default function ExclusionOverlay({ stepData, onReview, onSkip }) {
       <motion.div initial={{ opacity:0, y:14 }} animate={{ opacity:1, y:0 }} transition={{ delay:CTA_DELAY }}
         style={{ display:'flex', flexDirection:'column', gap:10, width:'90%', maxWidth:320, marginTop:16, flexShrink:0 }}>
         <motion.button onClick={onReview}
-          animate={{ boxShadow:['0 0 0 0 rgba(67,56,202,0)','0 0 0 8px rgba(67,56,202,0.2)','0 0 0 0 rgba(67,56,202,0)'] }}
-          transition={{ duration:2, repeat:Infinity }}
+          initial={{ opacity:0, y:8 }} animate={{ opacity:1, y:0 }} transition={{ delay:CTA_DELAY }}
           whileHover={{ background:'#3730A3' }} whileTap={{ scale:0.97 }}
+          className="pulse-btn"
           style={{ padding:'13px 20px', background:'#4338CA', color:'white', border:'none', borderRadius:8, fontFamily:F.display, fontWeight:600, fontSize:'0.9rem', letterSpacing:'0.02em', cursor:'pointer' }}>
           Review exclusion
         </motion.button>
-        <button onClick={onSkip}
+        <motion.button onClick={onSkip}
+          initial={{ opacity:0 }} animate={{ opacity:1 }} transition={{ delay:CTA_DELAY + 0.1 }}
           style={{ padding:'11px 20px', background:'white', color:'#6B7280', border:'1px solid #E2E8F0', borderRadius:8, fontFamily:F.body, fontWeight:500, fontSize:'0.9rem', cursor:'pointer' }}>
           Skip and proceed
-        </button>
+        </motion.button>
       </motion.div>
     </motion.div>
   )

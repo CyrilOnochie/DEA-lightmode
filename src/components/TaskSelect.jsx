@@ -14,9 +14,10 @@ export default function TaskSelect({ platform, onSelectTask, onBack }) {
       <div style={{ maxWidth:460, width:'100%', textAlign:'center' }}>
         <p style={{ fontFamily:F.body, fontWeight:600, fontSize:'0.78rem', color:'#4338CA', letterSpacing:'0.18em', textTransform:'uppercase', marginBottom:12 }}>Select a task</p>
         <h1 style={{ fontFamily:F.display, fontWeight:700, fontSize:'clamp(1.6rem,4vw,2.4rem)', color:'#0F172A', marginBottom:28, letterSpacing:'-0.02em' }}>One task. Real stakes.</h1>
-        <motion.div onClick={onSelectTask} onHoverStart={()=>setHov(true)} onHoverEnd={()=>setHov(false)}
-          animate={{ boxShadow: hov ? `0 0 0 2px ${t.accent}, 0 12px 32px rgba(0,0,0,0.1)` : '0 1px 4px rgba(0,0,0,0.06), 0 0 0 1px #E2E8F0' }}
-          style={{ background:'white', borderRadius:16, overflow:'hidden', cursor:'pointer', textAlign:'left' }}>
+        <motion.div onClick={onSelectTask}
+          initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}
+          whileHover={{ boxShadow: `0 0 0 2px ${t.accent}, 0 12px 32px rgba(0,0,0,0.1)` }}
+          style={{ background:'white', borderRadius:16, overflow:'hidden', cursor:'pointer', textAlign:'left', boxShadow:'0 1px 4px rgba(0,0,0,0.06), 0 0 0 1px #E2E8F0' }}>
           <div style={{ background:t.headerBg, padding:'18px 24px', display:'flex', alignItems:'center', gap:12 }}>
             <svg width="24" height="19" viewBox="0 0 104 80" fill="white"><path d="M52 4 L36 32 L12 18 L18 46 L86 46 L92 18 L68 32 Z"/><rect x="14" y="50" width="76" height="10" rx="2"/><rect x="10" y="64" width="84" height="16" rx="3"/></svg>
             <span style={{ fontFamily:F.display, fontWeight:600, fontSize:'1rem', color:'white' }}>{t.platformName}</span>
@@ -28,7 +29,7 @@ export default function TaskSelect({ platform, onSelectTask, onBack }) {
               <p style={{ fontFamily:F.body, fontSize:'0.85rem', color:'#374151', margin:'0 0 6px', lineHeight:1.5 }}>{t.statCaption}</p>
               <p style={{ fontFamily:F.body, fontSize:'0.72rem', color:'#9CA3AF', margin:0, fontStyle:'italic' }}>{t.source}</p>
             </div>
-            <motion.p animate={{ color: hov ? t.accent : '#9CA3AF' }} style={{ fontFamily:F.display, fontWeight:600, fontSize:'0.88rem', letterSpacing:'0.04em', textTransform:'uppercase' }}>Enter →</motion.p>
+            <p style={{ fontFamily:F.display, fontWeight:600, fontSize:'0.88rem', letterSpacing:'0.04em', textTransform:'uppercase', color:'#9CA3AF' }}>Enter →</p>
           </div>
         </motion.div>
       </div>

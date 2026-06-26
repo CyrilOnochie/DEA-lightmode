@@ -119,9 +119,8 @@ export default function ReportScreen({ onRestart }) {
               <p style={{ fontFamily:F.display, fontWeight:700, fontSize:'1.3rem', color:'#0F172A', margin:'0 0 10px' }}>Include these users in your next usability test.</p>
               <p style={{ fontFamily:F.body, fontSize:'0.95rem', color:'#6B7280', margin:'0 0 20px', lineHeight:1.6 }}>The contacts above are real organisations working with these communities. Each can help you recruit participants the platform wasn't tested with before it went live.</p>
               <motion.button onClick={onRestart}
-                animate={{ boxShadow:['0 0 0 0 rgba(67,56,202,0)','0 0 0 8px rgba(67,56,202,0.18)','0 0 0 0 rgba(67,56,202,0)'] }}
-                transition={{ duration:2, repeat:Infinity }}
                 whileHover={{ background:'#3730A3' }}
+                className="pulse-btn"
                 style={{ padding:'12px 32px', background:'#4338CA', color:'white', border:'none', borderRadius:8, fontFamily:F.display, fontWeight:600, fontSize:'0.95rem', cursor:'pointer' }}>
                 Run another audit →
               </motion.button>

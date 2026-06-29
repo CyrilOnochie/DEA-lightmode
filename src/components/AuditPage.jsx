@@ -1,5 +1,6 @@
 import { useState, useRef } from 'react'
 import { AnimatePresence } from 'framer-motion'
+import ParticleCanvas from './ParticleCanvas'
 import ProgressBar from './ProgressBar'
 import StepBlock from './StepBlock'
 import ExclusionOverlay from './ExclusionOverlay'
@@ -8,8 +9,7 @@ import { STEP2 } from '../data/step2'
 import { STEP3 } from '../data/step3'
 import { STEP4 } from '../data/step4'
 
-const STEPS = [STEP1, STEP2, STEP3, STEP4].map(s => ({ ...s, totalSteps:4 }))
-const FROZEN_AT_STEP = { 0:['jack','tosin'], 1:['sam','tosin','jane'], 2:['sam','tosin','jane'], 3:['tosin','jane'] }
+const STEPS = [STEP1, STEP2, STEP3, STEP4]
 
 export default function AuditPage({ onComplete, onOpenExclusionDetail }) {
   const [currentStep, setCurrentStep] = useState(0)
@@ -35,26 +35,34 @@ export default function AuditPage({ onComplete, onOpenExclusionDetail }) {
   }
 
   return (
-    <div style={{ background:'#F8FAFC', minHeight:'100vh' }}>
-      <ProgressBar currentStep={currentStep} completedSteps={completedSteps} />
-      <div className="dot-grid" style={{ minHeight:'calc(100vh - 64px)' }}>
+    <div style={{ width:'100%', minHeight:'100vh', backgroundColor:'#0f172a', position:'relative' }}>
+      <ParticleCanvas />
+      <div style={{ position:'fixed', inset:0, pointerEvents:'none', background:'radial-gradient(ellipse 90% 90% at 50% 0%, transparent 20%, rgba(15,23,42,0.7) 90%)', zIndex:1 }} />
+      <div style={{ position:'relative', zIndex:2 }}>
+        <ProgressBar currentStep={currentStep} completedSteps={completedSteps} />
         {STEPS.map((stepData, i) => {
           if (i > currentStep && !completedSteps.has(i)) return null
           return (
-            <div key={i} ref={stepRefs[i]} style={{ borderTop: i > 0 ? '1px solid #E2E8F0' : 'none' }}>
-              <StepBlock stepData={stepData} isActive={i===currentStep} isCompleted={completedSteps.has(i)}
-                status={stepStatuses[i]??null} frozenPersonas={FROZEN_AT_STEP[i]||[]}
-                onProceed={i===currentStep ? handleProceed : null}
-                onIncludeRetro={completedSteps.has(i) && stepStatuses[i]==='skipped' ? () => onOpenExclusionDetail(i, () => setStepStatuses(prev=>({...prev,[i]:'included'}))) : null} />
+            <div key={i} ref={stepRefs[i]} style={{ borderTop: i > 0 ? '1px solid rgba(255,255,255,0.05)' : 'none' }}>
+              <StepBlock
+                stepData={stepData}
+                isActive={i === currentStep}
+                isCompleted={completedSteps.has(i)}
+                status={stepStatuses[i] ?? null}
+                onProceed={i === currentStep ? handleProceed : null}
+                onIncludeRetro={completedSteps.has(i) && stepStatuses[i]==='skipped' ? () => onOpenExclusionDetail(i, () => setStepStatuses(prev => ({...prev, [i]:'included'}))) : null}
+              />
             </div>
           )
         })}
       </div>
       <AnimatePresence>
         {showOverlay && (
-          <ExclusionOverlay stepData={STEPS[currentStep]} flagCount={STEPS[currentStep].flags.length}
+          <ExclusionOverlay
+            stepData={STEPS[currentStep]}
             onReview={() => { setShowOverlay(false); onOpenExclusionDetail(currentStep, () => advanceStep('included')) }}
-            onSkip={() => advanceStep('skipped')} />
+            onSkip={() => advanceStep('skipped')}
+          />
         )}
       </AnimatePresence>
     </div>

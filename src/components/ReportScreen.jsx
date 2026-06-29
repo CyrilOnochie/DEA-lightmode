@@ -1,134 +1,167 @@
-import { useState, useEffect } from 'react'
+// ReportScreen.jsx
+// H1 updated: "These are the users that should be included in your usability test"
+// "Run another audit" → goes to platform select (not landing)
+
 import { motion } from 'framer-motion'
 import { REPORT } from '../data/reportData'
-const F = { display:"'Space Grotesk',sans-serif", body:"'Inter',sans-serif" }
-const SC = { 'clean':{bg:'#F0FDF4',border:'#86EFAC',text:'#059669',label:'Clean'}, 'friction':{bg:'#FFFBEB',border:'#FCD34D',text:'#D97706',label:'Friction'}, 'hard-stop':{bg:'#FEF2F2',border:'#FCA5A5',text:'#DC2626',label:'Hard stop'}, 'workaround':{bg:'#EFF6FF',border:'#93C5FD',text:'#2563EB',label:'Workaround'}, 'not-reached':{bg:'#F1F5F9',border:'#E2E8F0',text:'#9CA3AF',label:'Not reached'} }
-const FS = { hard:{border:'#DC2626',bg:'#FEF2F2',accent:'#DC2626',label:'HARD STOP',sub:'this ends the journey here'}, soft:{border:'#D97706',bg:'#FFFBEB',accent:'#D97706',label:'FRICTION',sub:'slows them down, may cause drop-off'}, workaround:{border:'#2563EB',bg:'#EFF6FF',accent:'#2563EB',label:'WORKAROUND EXISTS',sub:'a fallback route exists — but may not reach this person'} }
 
-function StepDot({ status }) {
-  const s = SC[status]
-  return <div style={{ width:36, height:36, borderRadius:8, background:s.bg, border:`1.5px solid ${s.border}`, display:'flex', alignItems:'center', justifyContent:'center' }}>
-    <span style={{ fontSize:'0.72rem', fontWeight:700, color:s.text }}>{status==='hard-stop'?'✕':status==='friction'?'△':status==='workaround'?'↗':status==='clean'?'✓':'—'}</span>
-  </div>
+const F = { d:"'Syne',sans-serif", b:"'DM Sans',sans-serif" }
+
+const SC = {
+  'clean':       { bg:'rgba(74,222,128,0.08)',  border:'rgba(74,222,128,0.3)',  text:'#4ade80',  icon:'✓' },
+  'friction':    { bg:'rgba(245,158,11,0.08)',  border:'rgba(245,158,11,0.3)',  text:'#f59e0b',  icon:'⚠' },
+  'hard-stop':   { bg:'rgba(239,68,68,0.08)',   border:'rgba(239,68,68,0.3)',   text:'#ef4444',  icon:'✕' },
+  'workaround':  { bg:'rgba(96,165,250,0.08)',  border:'rgba(96,165,250,0.3)',  text:'#60a5fa',  icon:'↗' },
+  'not-reached': { bg:'rgba(255,255,255,0.03)', border:'rgba(255,255,255,0.08)', text:'#4b5563',  icon:'—' },
+}
+const FS = {
+  hard:       { border:'#ef4444', bg:'rgba(239,68,68,0.08)',  accent:'#ef4444', label:'HARD STOP',         sub:'this ends the journey here' },
+  soft:       { border:'#f59e0b', bg:'rgba(245,158,11,0.08)', accent:'#f59e0b', label:'FRICTION',           sub:'slows them down, may cause drop-off' },
+  workaround: { border:'#60a5fa', bg:'rgba(96,165,250,0.08)', accent:'#60a5fa', label:'WORKAROUND EXISTS',  sub:'a fallback route exists — but may not reach this person' },
 }
 
-export default function ReportScreen({ onRestart }) {
-  const [show, setShow] = useState(false)
-  useEffect(() => { const t = setTimeout(() => setShow(true), 2000); return () => clearTimeout(t) }, [])
+function StepSquare({ status }) {
+  const s = SC[status] || SC['not-reached']
+  return (
+    <div style={{ width:36, height:36, borderRadius:8, background:s.bg, border:`1.5px solid ${s.border}`, display:'flex', alignItems:'center', justifyContent:'center' }}>
+      <span style={{ fontFamily:F.b, fontSize:'0.75rem', fontWeight:700, color:s.text }}>{s.icon}</span>
+    </div>
+  )
+}
+
+export default function ReportScreen({ onRunAnother }) {
+  // onRunAnother goes to platform-select, not landing
 
   return (
-    <div style={{ background:'#F8FAFC', minHeight:'100vh' }}>
-      <div style={{ background:'white', borderBottom:'1px solid #E2E8F0', padding:'14px 32px', display:'flex', alignItems:'center', justifyContent:'space-between', position:'sticky', top:0, zIndex:50 }}>
-        <p style={{ fontFamily:F.display, fontWeight:700, fontSize:'0.82rem', color:'#4338CA', letterSpacing:'0.1em', textTransform:'uppercase', margin:0 }}>Digital Exclusion Audit</p>
-        <p style={{ fontFamily:F.body, fontSize:'0.78rem', color:'#9CA3AF', margin:0 }}>GOV.UK · Apply for Universal Credit</p>
+    <div style={{ background:'#0f172a', minHeight:'100vh' }}>
+      {/* Sticky header */}
+      <div style={{ background:'rgba(15,23,42,0.96)', borderBottom:'1px solid rgba(255,255,255,0.06)', padding:'14px 32px', display:'flex', alignItems:'center', justifyContent:'space-between', position:'sticky', top:0, zIndex:50, backdropFilter:'blur(8px)' }}>
+        <p style={{ fontFamily:F.d, fontWeight:700, fontSize:'0.82rem', color:'#f59e0b', letterSpacing:'0.1em', textTransform:'uppercase', margin:0 }}>Digital Exclusion Audit</p>
+        <p style={{ fontFamily:F.b, fontSize:'0.78rem', color:'#6b7280', margin:0 }}>{REPORT.platform} · {REPORT.task}</p>
       </div>
 
-      {!show ? (
-        <div style={{ display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', minHeight:'80vh', gap:20 }}>
-          <motion.div animate={{ rotate:360 }} transition={{ duration:1, repeat:Infinity, ease:'linear' }}
-            style={{ width:40, height:40, border:'3px solid #E2E8F0', borderTop:'3px solid #4338CA', borderRadius:'50%' }} />
-          <p style={{ fontFamily:F.body, fontSize:'0.95rem', color:'#6B7280' }}>Generating audit report...</p>
+      <div style={{ maxWidth:920, margin:'0 auto', padding:'48px 32px 80px' }}>
+        {/* Report heading — updated H1 */}
+        <motion.div initial={{ opacity:0, y:16 }} animate={{ opacity:1, y:0 }}>
+          <div style={{ display:'inline-flex', alignItems:'center', gap:8, padding:'5px 12px', background:'rgba(74,222,128,0.1)', border:'1px solid rgba(74,222,128,0.3)', borderRadius:9999, marginBottom:18 }}>
+            <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M2 6L4.5 8.5L10 3" stroke="#4ade80" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            <span style={{ fontFamily:F.b, fontWeight:600, fontSize:'0.75rem', color:'#4ade80' }}>Audit complete — {REPORT.stepsReviewed} steps reviewed · {REPORT.exclusionPoints} exclusion points</span>
+          </div>
+          <h1 style={{ fontFamily:F.d, fontWeight:900, fontSize:'clamp(1.8rem,4vw,2.8rem)', color:'#ffffff', margin:'0 0 12px', letterSpacing:'-0.02em', lineHeight:1.2 }}>
+            These are the users that should be included in your usability test.
+          </h1>
+          <p style={{ fontFamily:F.b, fontSize:'1rem', color:'#9ca3af', margin:'0 0 6px', lineHeight:1.65 }}>
+            The default user completed all 4 steps without a single flag. Each profile below represents a documented pattern of exclusion the platform was not tested against.
+          </p>
+          <p style={{ fontFamily:F.b, fontSize:'0.9rem', color:'#6b7280', margin:'0 0 36px', fontStyle:'italic' }}>
+            Below is where to find them, and exactly what to ask them to do.
+          </p>
+        </motion.div>
+
+        {/* Legend */}
+        <div style={{ display:'flex', gap:16, flexWrap:'wrap', padding:'12px 16px', background:'rgba(255,255,255,0.02)', border:'1px solid rgba(255,255,255,0.06)', borderRadius:10, marginBottom:32 }}>
+          {[['clean','✓','Clean'],['friction','⚠','Friction'],['hard-stop','✕','Hard stop'],['workaround','↗','Workaround'],['not-reached','—','Not reached']].map(([k,icon,label]) => (
+            <div key={k} style={{ display:'flex', alignItems:'center', gap:6 }}>
+              <div style={{ width:9, height:9, borderRadius:'50%', background:SC[k].text, opacity:k==='not-reached'?0.3:1 }} />
+              <span style={{ fontFamily:F.b, fontSize:'0.75rem', color:'#6b7280' }}>{label}</span>
+            </div>
+          ))}
         </div>
-      ) : (
-        <div className="dot-grid">
-          <div style={{ maxWidth:920, margin:'0 auto', padding:'48px 32px 80px' }}>
-            <div style={{ display:'inline-flex', alignItems:'center', gap:6, padding:'5px 12px', background:'#F0FDF4', border:'1px solid #86EFAC', borderRadius:9999, marginBottom:18 }}>
-              <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M2 6L4.5 8.5L10 3" stroke="#059669" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>
-              <span style={{ fontFamily:F.body, fontWeight:600, fontSize:'0.75rem', color:'#059669' }}>Audit complete — 4 steps reviewed</span>
-            </div>
-            <h1 style={{ fontFamily:F.display, fontWeight:700, fontSize:'clamp(1.8rem,4vw,2.8rem)', color:'#0F172A', margin:'0 0 12px', letterSpacing:'-0.02em', lineHeight:1.15 }}>These are the people your usability testing is missing.</h1>
-            <p style={{ fontFamily:F.body, fontSize:'1rem', color:'#6B7280', margin:'0 0 6px', lineHeight:1.65 }}>The default user completed all 4 steps without a single flag. Each profile below represents a documented pattern of exclusion.</p>
-            <p style={{ fontFamily:F.body, fontSize:'0.88rem', color:'#9CA3AF', margin:'0 0 36px', fontStyle:'italic' }}>Below is where to find them, and what to ask them to do.</p>
 
-            {/* Legend */}
-            <div style={{ display:'flex', gap:16, flexWrap:'wrap', padding:'12px 16px', background:'white', border:'1px solid #E2E8F0', borderRadius:10, marginBottom:32 }}>
-              {Object.entries(SC).map(([k,v]) => (
-                <div key={k} style={{ display:'flex', alignItems:'center', gap:6 }}>
-                  <div style={{ width:10, height:10, borderRadius:'50%', background:v.text, opacity:k==='not-reached'?0.35:1 }} />
-                  <span style={{ fontFamily:F.body, fontSize:'0.75rem', color:'#6B7280' }}>{v.label}</span>
+        {/* Persona cards */}
+        <div style={{ display:'flex', flexDirection:'column', gap:24 }}>
+          {REPORT.personas.map((p, pi) => (
+            <motion.div key={p.key} initial={{ opacity:0, y:20 }} animate={{ opacity:1, y:0 }} transition={{ delay:pi*0.08 }}
+              style={{ background:'rgba(255,255,255,0.02)', border:'1px solid rgba(255,255,255,0.08)', borderRadius:20, overflow:'hidden' }}>
+
+              {/* Card header */}
+              <div style={{ display:'flex', borderBottom:'1px solid rgba(255,255,255,0.06)' }}>
+                <div style={{ flexShrink:0, width:110, background:'rgba(255,255,255,0.03)', borderRight:'1px solid rgba(255,255,255,0.06)', display:'flex', alignItems:'flex-end', justifyContent:'center', overflow:'hidden', padding:'0 8px' }}>
+                  <img src={p.image} alt={p.name} style={{ width:'100%', height:160, objectFit:'contain', objectPosition:'bottom' }} />
                 </div>
-              ))}
-            </div>
-
-            {/* Persona cards */}
-            <div style={{ display:'flex', flexDirection:'column', gap:24 }}>
-              {REPORT.personas.map((p, pi) => (
-                <motion.div key={p.key} initial={{ opacity:0, y:20 }} animate={{ opacity:1, y:0 }} transition={{ delay:pi*0.1 }}
-                  style={{ background:'white', border:'1px solid #E2E8F0', borderRadius:16, overflow:'hidden' }}>
-                  {/* Header */}
-                  <div style={{ display:'flex', gap:0, borderBottom:'1px solid #E2E8F0' }}>
-                    <div style={{ flexShrink:0, width:110, background:'#F8FAFC', borderRight:'1px solid #E2E8F0', display:'flex', alignItems:'flex-end', justifyContent:'center', overflow:'hidden', padding:'0 8px' }}>
-                      <img src={p.image} alt={p.name} style={{ width:'100%', height:160, objectFit:'contain', objectPosition:'bottom' }} />
-                    </div>
-                    <div style={{ flex:1, padding:'20px' }}>
-                      <p style={{ fontFamily:F.display, fontWeight:700, fontSize:'1.25rem', color:'#0F172A', margin:'0 0 2px' }}>{p.name}</p>
-                      <p style={{ fontFamily:F.body, fontWeight:600, fontSize:'0.85rem', color:'#4338CA', margin:'0 0 12px' }}>{p.age} · {p.persona}</p>
-                      <div style={{ display:'flex', gap:8, alignItems:'center' }}>
-                        {p.stepOutcomes.map(({ step, status }) => (
-                          <div key={step} style={{ display:'flex', flexDirection:'column', alignItems:'center', gap:4 }}>
-                            <StepDot status={status} />
-                            <span style={{ fontFamily:F.body, fontSize:'0.58rem', color:'#9CA3AF' }}>S{step}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                  {/* Flags */}
-                  <div style={{ padding:'16px 20px', borderBottom:'1px solid #E2E8F0', display:'flex', flexDirection:'column', gap:10 }}>
-                    <p style={{ fontFamily:F.body, fontWeight:600, fontSize:'0.68rem', color:'#9CA3AF', letterSpacing:'0.12em', textTransform:'uppercase', margin:'0 0 4px' }}>Exclusion points</p>
-                    {p.flags.map((f, fi) => {
-                      const s = FS[f.severity]
-                      return (
-                        <div key={fi} style={{ borderLeft:`3px solid ${s.border}`, background:s.bg, padding:'10px 12px', borderRadius:'0 8px 8px 0', border:`1px solid ${s.border}44`, borderLeft:`3px solid ${s.border}` }}>
-                          <div style={{ display:'flex', alignItems:'baseline', gap:6, marginBottom:4, flexWrap:'wrap' }}>
-                            <span style={{ fontFamily:F.display, fontWeight:700, fontSize:'0.66rem', color:s.accent, letterSpacing:'0.08em' }}>S{f.step} · {s.label}</span>
-                            <span style={{ fontFamily:F.body, fontSize:'0.68rem', color:'#9CA3AF' }}>— {s.sub}</span>
-                          </div>
-                          <p style={{ fontFamily:F.body, fontWeight:600, fontSize:'0.85rem', color:'#0F172A', margin:'0 0 3px' }}>{f.label}</p>
-                          <p style={{ fontFamily:F.body, fontSize:'0.8rem', color:'#374151', margin:0, lineHeight:1.5 }}>{f.detail}</p>
-                        </div>
-                      )
-                    })}
-                  </div>
-                  {/* Represents */}
-                  <div style={{ padding:'14px 20px', background:'#EEF2FF', borderBottom:'1px solid #E2E8F0' }}>
-                    <p style={{ fontFamily:F.body, fontWeight:700, fontSize:'0.68rem', color:'#4338CA', letterSpacing:'0.1em', textTransform:'uppercase', margin:'0 0 4px' }}>Who {p.name} represents</p>
-                    <p style={{ fontFamily:F.body, fontWeight:600, fontSize:'0.88rem', color:'#0F172A', margin:'0 0 2px', lineHeight:1.5 }}>{p.population.stat}</p>
-                    <p style={{ fontFamily:F.body, fontSize:'0.72rem', color:'#9CA3AF', margin:0, fontStyle:'italic' }}>{p.population.source}</p>
-                  </div>
-                  {/* Recruitment */}
-                  <div style={{ padding:'14px 20px' }}>
-                    <p style={{ fontFamily:F.body, fontWeight:600, fontSize:'0.68rem', color:'#9CA3AF', letterSpacing:'0.12em', textTransform:'uppercase', margin:'0 0 6px' }}>How to reach people like {p.name}</p>
-                    <p style={{ fontFamily:F.body, fontSize:'0.85rem', color:'#6B7280', margin:'0 0 10px', lineHeight:1.55 }}>{p.recruitment.summary}</p>
-                    {p.recruitment.contacts.map((c, ci) => (
-                      <div key={ci} style={{ display:'flex', gap:8, alignItems:'flex-start', marginBottom:6 }}>
-                        <span style={{ color:'#4338CA', fontWeight:700, flexShrink:0 }}>→</span>
-                        <div>
-                          <p style={{ fontFamily:F.display, fontWeight:600, fontSize:'0.83rem', color:'#0F172A', margin:'0 0 1px' }}>{c.org}</p>
-                          <p style={{ fontFamily:F.body, fontSize:'0.78rem', color:'#6B7280', margin:0 }}>{c.detail}</p>
-                        </div>
+                <div style={{ flex:1, padding:'20px' }}>
+                  <p style={{ fontFamily:F.d, fontWeight:900, fontSize:'1.35rem', color:'#ffffff', margin:'0 0 2px' }}>{p.name}</p>
+                  <p style={{ fontFamily:F.b, fontWeight:600, fontSize:'0.85rem', color:'#f59e0b', margin:'0 0 14px' }}>{p.age} · {p.persona}</p>
+                  <div style={{ display:'flex', gap:8, alignItems:'center', flexWrap:'wrap' }}>
+                    {p.stepOutcomes.map(o => (
+                      <div key={o.step} style={{ display:'flex', flexDirection:'column', alignItems:'center', gap:4 }}>
+                        <StepSquare status={o.status} />
+                        <span style={{ fontFamily:F.b, fontSize:'0.58rem', color:'#4b5563' }}>S{o.step}</span>
                       </div>
                     ))}
                   </div>
-                </motion.div>
-              ))}
-            </div>
+                </div>
+              </div>
 
-            {/* Final CTA */}
-            <div style={{ marginTop:44, padding:'28px 32px', background:'white', border:`2px solid #4338CA`, borderRadius:16 }}>
-              <p style={{ fontFamily:F.display, fontWeight:700, fontSize:'1.3rem', color:'#0F172A', margin:'0 0 10px' }}>Include these users in your next usability test.</p>
-              <p style={{ fontFamily:F.body, fontSize:'0.95rem', color:'#6B7280', margin:'0 0 20px', lineHeight:1.6 }}>The contacts above are real organisations working with these communities. Each can help you recruit participants the platform wasn't tested with before it went live.</p>
-              <motion.button onClick={onRestart}
-                whileHover={{ background:'#3730A3' }}
-                className="pulse-btn"
-                style={{ padding:'12px 32px', background:'#4338CA', color:'white', border:'none', borderRadius:8, fontFamily:F.display, fontWeight:600, fontSize:'0.95rem', cursor:'pointer' }}>
-                Run another audit →
-              </motion.button>
-            </div>
-            <p style={{ fontFamily:F.body, fontSize:'0.7rem', color:'#CBD5E1', textAlign:'center', marginTop:40 }}>MA Creative Technology · University of Salford · 2026</p>
-          </div>
+              {/* Flag items */}
+              <div style={{ padding:'16px 20px', borderBottom:'1px solid rgba(255,255,255,0.06)', display:'flex', flexDirection:'column', gap:10 }}>
+                <p style={{ fontFamily:F.b, fontWeight:600, fontSize:'0.68rem', color:'#6b7280', letterSpacing:'0.12em', textTransform:'uppercase', margin:'0 0 4px' }}>Exclusion points</p>
+                {p.flags.map((f, fi) => {
+                  const s = FS[f.severity]
+                  return (
+                    <div key={fi} style={{ borderLeft:`3px solid ${s.border}`, background:s.bg, padding:'10px 12px', borderRadius:'0 8px 8px 0', border:`1px solid ${s.border}33`, borderLeft:`3px solid ${s.border}` }}>
+                      <div style={{ display:'flex', alignItems:'baseline', gap:6, marginBottom:4, flexWrap:'wrap' }}>
+                        <span style={{ fontFamily:F.d, fontWeight:700, fontSize:'0.66rem', color:s.accent, letterSpacing:'0.08em' }}>S{f.step} · {s.label}</span>
+                        <span style={{ fontFamily:F.b, fontSize:'0.68rem', color:'#6b7280' }}>— {s.sub}</span>
+                      </div>
+                      <p style={{ fontFamily:F.b, fontWeight:600, fontSize:'0.85rem', color:'#e5e7eb', margin:'0 0 3px' }}>{f.label}</p>
+                      <p style={{ fontFamily:F.b, fontSize:'0.8rem', color:'#9ca3af', margin:0, lineHeight:1.5 }}>{f.detail}</p>
+                    </div>
+                  )
+                })}
+              </div>
+
+              {/* Why include them */}
+              <div style={{ padding:'14px 20px', borderBottom:'1px solid rgba(255,255,255,0.06)', background:'rgba(245,158,11,0.03)' }}>
+                <p style={{ fontFamily:F.b, fontWeight:700, fontSize:'0.68rem', color:'#f59e0b', letterSpacing:'0.1em', textTransform:'uppercase', margin:'0 0 5px' }}>Why include {p.name} in usability testing</p>
+                <p style={{ fontFamily:F.b, fontSize:'0.85rem', color:'#9ca3af', margin:0, lineHeight:1.6 }}>{p.whyInclude}</p>
+              </div>
+
+              {/* Population */}
+              <div style={{ padding:'14px 20px', borderBottom:'1px solid rgba(255,255,255,0.06)', background:'rgba(245,158,11,0.04)' }}>
+                <p style={{ fontFamily:F.b, fontWeight:700, fontSize:'0.68rem', color:'#f59e0b', letterSpacing:'0.1em', textTransform:'uppercase', margin:'0 0 4px' }}>Who {p.name} represents</p>
+                <p style={{ fontFamily:F.b, fontWeight:600, fontSize:'0.88rem', color:'#e5e7eb', margin:'0 0 2px', lineHeight:1.5 }}>{p.population.stat}</p>
+                <p style={{ fontFamily:F.b, fontSize:'0.72rem', color:'#6b7280', margin:0, fontStyle:'italic' }}>{p.population.source}</p>
+              </div>
+
+              {/* Recruitment */}
+              <div style={{ padding:'14px 20px' }}>
+                <p style={{ fontFamily:F.b, fontWeight:600, fontSize:'0.68rem', color:'#6b7280', letterSpacing:'0.12em', textTransform:'uppercase', margin:'0 0 6px' }}>How to reach people like {p.name}</p>
+                <p style={{ fontFamily:F.b, fontSize:'0.85rem', color:'#9ca3af', margin:'0 0 10px', lineHeight:1.55 }}>{p.recruitment.summary}</p>
+                {p.recruitment.contacts.map((c, ci) => (
+                  <div key={ci} style={{ display:'flex', gap:8, alignItems:'flex-start', marginBottom:6 }}>
+                    <span style={{ color:'#f59e0b', fontWeight:700, flexShrink:0, fontFamily:F.b }}>→</span>
+                    <div>
+                      <p style={{ fontFamily:F.d, fontWeight:700, fontSize:'0.83rem', color:'#ffffff', margin:'0 0 1px' }}>{c.org}</p>
+                      <p style={{ fontFamily:F.b, fontSize:'0.78rem', color:'#6b7280', margin:0 }}>{c.detail}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          ))}
         </div>
-      )}
+
+        {/* Final CTA */}
+        <div style={{ marginTop:44, padding:'28px 32px', background:'rgba(245,158,11,0.05)', border:'1px solid rgba(245,158,11,0.2)', borderRadius:16 }}>
+          <p style={{ fontFamily:F.d, fontWeight:900, fontSize:'1.35rem', color:'#ffffff', margin:'0 0 10px' }}>
+            Include these users in your next usability test.
+          </p>
+          <p style={{ fontFamily:F.b, fontSize:'0.95rem', color:'#9ca3af', margin:'0 0 20px', lineHeight:1.6 }}>
+            The contacts above are real organisations working with these communities. Each can help you recruit participants the platform was never tested against before it went live.
+          </p>
+          <motion.button onClick={onRunAnother}
+            whileHover={{ background:'#fbbf24', scale:1.03 }} whileTap={{ scale:0.97 }}
+            className="pulse-btn"
+            style={{ padding:'13px 36px', background:'#f59e0b', color:'#0f172a', border:'none', borderRadius:9999, fontFamily:F.d, fontWeight:700, fontSize:'1rem', letterSpacing:'0.05em', textTransform:'uppercase', cursor:'pointer' }}>
+            Run another audit →
+          </motion.button>
+        </div>
+
+        <p style={{ fontFamily:F.b, fontSize:'0.68rem', color:'#1e2a45', textAlign:'center', marginTop:40, letterSpacing:'0.14em', textTransform:'uppercase' }}>
+          MA Creative Technology · University of Salford · 2026
+        </p>
+      </div>
     </div>
   )
 }

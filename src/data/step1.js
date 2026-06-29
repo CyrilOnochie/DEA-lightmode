@@ -1,61 +1,22 @@
-// src/data/step1.js
-// Step 1 — Create an account (GOV.UK One Login)
-// Corrected: Sam removed (nothing here applies to her — her barrier is step 2).
-// Tosin's flag rewritten to describe the actual account-creation screen,
-// not GP registration or outdated "Government Gateway" terminology.
-// Jack gains a "workaround" card.
-
 export const STEP1 = {
-  stepNumber: 1,
-  totalSteps: 2, // will become 4 as steps 3-4 are added
-  title: 'Create an account',
-  platform: 'GOV.UK',
-  task: 'Apply for Universal Credit',
+  stepNumber: 1, platform: 'GOV.UK', title: 'Create an account', totalSteps: 4,
   requirements: [
-    {
-      id: 'email',
-      icon: 'email',
-      caption: 'An email address',
-    },
-    {
-      id: 'mobile',
-      icon: 'mobile',
-      caption: 'A UK mobile number, to get a security code by text',
-    },
+    { id: 'email', icon: 'email', caption: 'An email address' },
+    { id: 'mobile', icon: 'mobile', caption: 'A UK mobile number, to get a security code by text' },
   ],
   flags: [
     {
       personaKey: 'jack',
       items: [
-        {
-          severity: 'hard',
-          cardLabel: 'No email address',
-          plainText:
-            "Jack doesn't have an email address. The very first screen asks for one, and he can't move past it.",
-          stat: '13 million UK adults — around 1 in 4 — have very low digital confidence',
-          source: 'Lloyds Bank UK Consumer Digital Index, 2023',
-        },
-        {
-          severity: 'workaround',
-          cardLabel: 'A phone and in-person route exists',
-          plainText:
-            "GOV.UK does let people apply by phone or at a Jobcentre if they can't use a computer. But the guidance leads with 'apply online' \u2014 Jack would need to already know this option exists and ask for it.",
-          stat: '22% of people who completed the online claim still needed someone else\u2019s help to do it',
-          source: 'DWP claimant data, reported by HuffPost UK, 2019',
-        },
+        { severity: 'hard', cardLabel: 'No email address', plainText: "Jack doesn't have an email address. The very first screen requires one — the account cannot be created and the claim cannot begin. This is not a navigation problem. It is a prerequisite he cannot meet.", stat: '13 million UK adults — around 1 in 4 — have very low digital confidence', source: 'Lloyds Bank UK Consumer Digital Index, 2023' },
+        { severity: 'workaround', cardLabel: 'A phone and Jobcentre route exists — but is not promoted from the failure point', plainText: "GOV.UK does let people apply by phone or at a Jobcentre. But the Cabinet Office's digital-by-default policy explicitly discourages promotion of non-digital routes to protect digital take-up. Jack would need to already know to ask.", stat: 'The telephone claim option is not always widely publicised, meaning many vulnerable people rely heavily on local charities to find out it is an option', source: 'CPAG, Non-Digital Universal Credit, 2024' },
       ],
     },
     {
-      personaKey: 'tosin',
+      personaKey: 'sam',
       items: [
-        {
-          severity: 'soft',
-          cardLabel: 'Unfamiliar account-creation language',
-          plainText:
-            "Setting up a GOV.UK One Login involves consent screens and explanations about one account working across government services \u2014 the kind of institutional framing that's confused Tosin on previous attempts at government websites.",
-          stat: 'At least 880,000 people in England and Wales say they don\u2019t speak English well',
-          source: 'Census 2021, ONS \u2014 likely an undercount for situations like Tosin\u2019s',
-        },
+        { severity: 'soft', cardLabel: "Sam wasn't expecting to need a digital account", plainText: "Sam's first instinct is to phone. The platform provides no explanation of why an account is needed. The Age Friendly Salford report documented older participants who were unaware that services they assumed were phone or in-person had moved primarily online.", stat: "2.5 million people aged 65 and over who are online still can't confidently complete everyday digital tasks", source: 'Age UK, Offline and Overlooked, 2024' },
+        { severity: 'workaround', cardLabel: 'Same phone and Jobcentre route — with the same discoverability problem', plainText: "Sam would also need to discover this route herself. The Jobcentre option may require travel and a booked appointment — additional barriers for a 72-year-old without confident transport access or digital booking skills.", stat: '22% of people who completed the online claim still needed someone else\'s help to do it', source: 'DWP claimant data, reported HuffPost UK, 2019' },
       ],
     },
   ],

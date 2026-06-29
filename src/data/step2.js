@@ -1,82 +1,28 @@
-// src/data/step2.js
-// Step 2 — Verify your identity (GOV.UK One Login)
-// Three real routes: app (NFC scan + selfie), security questions
-// (needs UK bank account/credit history), or Post Office in-person.
-// Jack does not appear here — already diverted to the phone/Jobcentre
-// route at step 1.
-
 export const STEP2 = {
-  stepNumber: 2,
-  totalSteps: 2,
-  title: 'Verify your identity',
-  platform: 'GOV.UK',
-  task: 'Apply for Universal Credit',
+  stepNumber: 2, platform: 'GOV.UK', title: 'Verify your identity', totalSteps: 4,
   requirements: [
-    {
-      id: 'photoid',
-      icon: 'passport',
-      caption: 'A passport, driving licence, or similar photo ID',
-    },
-    {
-      id: 'facescan',
-      icon: 'facescan',
-      caption: 'A smartphone that can scan your ID and take a selfie video',
-    },
+    { id: 'passport', icon: 'passport', caption: 'A passport, driving licence, or similar photo ID' },
+    { id: 'facescan', icon: 'facescan', caption: 'A smartphone that can scan your ID and take a selfie video' },
   ],
   flags: [
     {
       personaKey: 'sam',
       items: [
-        {
-          severity: 'hard',
-          cardLabel: "Online identity check isn't something she can do",
-          plainText:
-            "The fastest route needs a phone that can scan a document. The backup route means answering questions about her finances online. Neither feels possible to Sam \u2014 she doesn't know how to do either.",
-          stat: '2.5 million people aged 65 and over who are online still can\u2019t confidently complete everyday digital tasks like this',
-          source: 'Age UK, Offline and Overlooked, 2024',
-        },
-        {
-          severity: 'workaround',
-          cardLabel: 'An in-person option exists, designed for people like Sam',
-          plainText:
-            "GOV.UK partnered with the Post Office specifically for people without a suitable smartphone, or who aren't confident using a digital ID check \u2014 which describes Sam well. But she'd need to get this far in the online journey, and notice this option, to find out it exists.",
-          stat: 'The UK\u2019s own Work and Pensions Committee found that assisted-digital support for claimants is \u201cinsufficient\u201d',
-          source: 'House of Commons Work and Pensions Committee, 2019',
-        },
+        { severity: 'hard', cardLabel: 'Cannot complete online identity verification through either primary route', plainText: "The app route requires NFC-capable scanning — Sam's basic smartphone is used only for calls and texts. The security questions route requires navigating UK credit records online, which exceeds her digital confidence. Neither route is viable.", stat: '2.5 million people aged 65 and over online still cannot confidently complete tasks like this', source: 'Age UK, Offline and Overlooked, 2024' },
+        { severity: 'workaround', cardLabel: 'The Post Office route was designed for her — but reaching it requires getting here first', plainText: "The Post Office route is the right solution for Sam. But it requires navigating the online journey far enough to obtain a GOV.UK reference number, then understanding it must be taken to a branch. Citizens Advice found only 38% of those who attempt online identity verification can complete it.", stat: 'Over half of disabled claimants who registered online needed assistance doing so', source: 'House of Commons Work and Pensions Committee, 2019' },
       ],
     },
     {
       personaKey: 'tosin',
       items: [
-        {
-          severity: 'soft',
-          cardLabel: "Online identity check doesn't fit her situation",
-          plainText:
-            "The fastest route needs a phone that can scan a passport's chip. The backup route needs a UK bank account and credit history. Tosin's phone is a basic one for calls and WhatsApp, and she doesn't have UK credit history yet.",
-          stat: 'A dedicated Citizens Advice report on digital exclusion in Universal Credit specifically discusses claimants who are migrants',
-          source: 'Citizens Advice, Disconnected: How Digital Exclusion Blocks Access to Universal Credit',
-        },
-        {
-          severity: 'workaround',
-          cardLabel: 'Other routes exist, but each adds a step',
-          plainText:
-            "A passport can sometimes be scanned by the app without needing UK credit history, or checked in person at a Post Office. Both are real options for Tosin \u2014 but both mean an extra trip, or a part of the process nobody has told her is relevant to her situation.",
-          stat: 'GOV.UK\u2019s own identity service accepts some non-UK biometric passports through the app route',
-          source: 'GOV.UK One Login identity verification documentation, 2024',
-        },
+        { severity: 'soft', cardLabel: "Identity check doesn't match her device or document situation", plainText: "Tosin's basic smartphone likely cannot complete NFC document scanning. As a recent arrival she has no UK credit history for the security questions route. Non-UK biometric passport acceptance through the app route is inconsistent.", stat: 'Citizens Advice specifically identifies migrant claimants as disproportionately affected at the identity verification stage', source: 'Citizens Advice, Disconnected: How Digital Exclusion Blocks Access to Universal Credit' },
+        { severity: 'workaround', cardLabel: 'Post Office route exists but requires understanding which route applies to her situation', plainText: "The platform does not clearly explain which route is appropriate for which document type or device. Tosin would need to determine this in formal English she is still learning to navigate.", stat: 'At Afrocats/Mahtsen, a community member was found to have been without UC she was entitled to for months due to this exact barrier', source: 'Afrocats/Mahtsen community observation, 25 May 2026 (primary research)' },
       ],
     },
     {
       personaKey: 'jane',
       items: [
-        {
-          severity: 'soft',
-          cardLabel: "If this doesn't work first time, the message may not help",
-          plainText:
-            "The app-based check is designed to be quick and guided, and might work fine for Jane first time. But if it doesn't \u2014 a blurry photo, bad lighting \u2014 the error message may not clearly explain what to do next.",
-          stat: 'Error messages on government platforms are commonly abstract, with no plain-language recovery guidance',
-          source: 'Mencap, Digital Inclusion and People with a Learning Disability, 2020',
-        },
+        { severity: 'soft', cardLabel: 'Error recovery is unclear if the identity check fails', plainText: "Jane's barrier is not the check itself — if it works first time, she can likely complete it. The barrier is what happens if the face scan fails. GOV.UK error messages are documented as abstract, without plain-language recovery guidance.", stat: 'Mencap (2020) documents that abstract error messages without plain-language guidance typically end the attempt for people with learning disabilities', source: 'Mencap, Easy Read Research, 2020' },
       ],
     },
   ],
